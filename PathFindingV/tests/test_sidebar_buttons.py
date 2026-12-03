@@ -89,6 +89,29 @@ class TestSidebarButtons(unittest.TestCase):
         self.assertTrue(self.app.environment_paused)
         self.assertIn("paused", self.app.status_text)
 
+    def test_random_wall_button_preserves_special_and_dynamic_cells(self):
+        start = self.app.grid.get_node(0, 0)
+        end = self.app.grid.get_node(34, 36)
+        self.app.grid.set_start(start)
+        self.app.grid.set_end(end)
+        dynamic_positions = set(
+            self.app.grid.dynamic_blocked_positions
+        )
+
+        self.click("random_walls")
+
+        wall_positions = {
+            (node.row, node.col)
+            for row in self.app.grid.nodes
+            for node in row
+            if node.is_wall
+        }
+        self.assertTrue(wall_positions)
+        self.assertNotIn((start.row, start.col), wall_positions)
+        self.assertNotIn((end.row, end.col), wall_positions)
+        self.assertTrue(wall_positions.isdisjoint(dynamic_positions))
+        self.assertIn("random static walls", self.app.status_text)
+
 
 if __name__ == "__main__":
     unittest.main()

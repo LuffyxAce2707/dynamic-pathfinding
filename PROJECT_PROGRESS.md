@@ -353,6 +353,17 @@ Implemented:
 - Reset returns the obstacle to its original path and movement mode.
 - Added tests for wall avoidance, fallback movement, and reset behavior.
 
+### Step 9 – Random Static Walls
+
+**Status: Completed**
+
+Implemented:
+
+- Added a Modes-tab control to paint a random set of static walls.
+- By default, paints 12% of currently available cells.
+- Preserves existing walls, Start/End cells, and dynamic obstacle cells.
+- Reports the number of walls added in the status bar.
+
 ---
 
 ## 6. Important Design Principles
@@ -427,7 +438,7 @@ py -3.13 -m experiments.experiment_runner --runs 30 --rows 20 --cols 20 --wall-d
 
 The next assistant/developer should continue from the existing implementation rather than rebuilding the project.
 
-**Current milestone:** Dynamic obstacle model, environment management, Grid integration, Pygame visualization, robot movement, dynamic replanning, Repeated A*, D* Lite, reproducible experiments, responsive interface, tab-aware sidebar buttons, and random obstacle fallback are implemented. All 51 tests in the complete suite pass.
+**Current milestone:** Dynamic obstacle model, environment management, Grid integration, Pygame visualization, robot movement, dynamic replanning, Repeated A*, D* Lite, reproducible experiments, responsive interface, tab-aware sidebar buttons, random obstacle fallback, and random static wall painting are implemented. All 52 tests in the complete suite pass.
 
 **Next milestone:** Implement reproducible experiments and collect algorithm performance metrics.
 

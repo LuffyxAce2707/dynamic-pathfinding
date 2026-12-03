@@ -127,12 +127,18 @@ class Renderer:
                 button_h,
             )
 
-        action_names = ("clear", "reset", "toggle_diag", "robot")
+        action_names = (
+            "clear",
+            "reset",
+            "toggle_diag",
+            "robot",
+            "random_walls",
+        )
         action_y = max(
             content_y + 240,
             min(
                 390,
-                height - 48 - 4 * (button_h + gap) - 8,
+                height - 48 - len(action_names) * (button_h + gap) - 8,
             ),
         )
         for index, button_id in enumerate(action_names):
@@ -165,6 +171,7 @@ class Renderer:
                         "reset",
                         "toggle_diag",
                         "robot",
+                        "random_walls",
                     ):
                         return button_id
 
@@ -338,7 +345,7 @@ class Renderer:
                 ),
             )
 
-        self._draw_action_buttons()
+        self._draw_action_buttons(include_random_walls=True)
 
     def _draw_algo_panel(self, current_algorithm: Optional[str]) -> None:
         algorithms = (
@@ -390,11 +397,20 @@ class Renderer:
 
         self._draw_action_buttons()
 
-    def _draw_action_buttons(self) -> None:
+    def _draw_action_buttons(
+        self,
+        include_random_walls: bool = False,
+    ) -> None:
         self._draw_button("clear", "Clear path", active=False)
         self._draw_button("reset", "Reset static grid", active=False)
         self._draw_button("toggle_diag", "Toggle diagonal", active=False)
         self._draw_button("robot", "Start/Stop robot", active=False)
+        if include_random_walls:
+            self._draw_button(
+                "random_walls",
+                "Paint random walls",
+                active=False,
+            )
 
     def _draw_stats_panel(
         self,
@@ -677,6 +693,7 @@ class Renderer:
             "reset": "Reset static Grid state",
             "toggle_diag": "Enable or disable diagonal movement",
             "robot": "Start or stop robot movement",
+            "random_walls": "Add random static walls to free cells",
         }
         text = tooltips.get(self.hovered_button)
         if text is None:

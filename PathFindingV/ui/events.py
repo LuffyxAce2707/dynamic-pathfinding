@@ -162,6 +162,9 @@ class EventHandler:
             else:
                 self.app.start_robot()
 
+        elif btn_id == "random_walls":
+            self.app.paint_random_walls()
+
         elif btn_id == "pause_environment":
             self.app.toggle_environment_pause()
 

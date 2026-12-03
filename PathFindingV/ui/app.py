@@ -228,6 +228,34 @@ class PathfindingApp:
             f"Count={len(self.environment.obstacles)}"
         )
 
+    def paint_random_walls(self, density: float = 0.12) -> int:
+        """Paint random static walls on available cells and return the count."""
+        if not 0.0 <= density <= 1.0:
+            raise ValueError("density must be between 0 and 1.")
+
+        candidates = [
+            node
+            for row in self.grid.nodes
+            for node in row
+            if not node.is_wall
+            and not node.is_start
+            and not node.is_end
+            and not self.grid.is_dynamic_blocked(node.row, node.col)
+        ]
+        wall_count = min(
+            len(candidates),
+            round(len(candidates) * density),
+        )
+        if wall_count == 0:
+            self.set_status("No free cells available for random walls.")
+            return 0
+
+        for node in random.sample(candidates, wall_count):
+            node.make_wall()
+
+        self.set_status(f"Painted {wall_count} random static walls.")
+        return wall_count
+
     def change_obstacle_speed(self, multiplier: float) -> None:
         self.obstacle_speed = max(
             0.2,
